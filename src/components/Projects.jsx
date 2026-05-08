@@ -12,7 +12,6 @@ export default function Projects() {
     const input = prompt("🔒 Enter password to access GitHub Repository:");
     
     if (input === GITHUB_PASSWORD) {
-      // ✅ THIS WILL OPEN THE REPO
       window.open(githubLink, "_blank", "noopener,noreferrer");
     } else {
       alert("❌ Wrong Password! Access Denied.");
@@ -22,7 +21,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="py-24 bg-bg-primary text-white"
+      className="py-24 bg-[#0f172a] text-white"
     >
       <div className="max-w-7xl mx-auto px-4">
 
@@ -63,19 +62,21 @@ export default function Projects() {
                 />
 
                 {/* Overlay */}
-                <div className="absolute inset-0 bg-linear-to-t from-bg-primary via-black/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-black/20 to-transparent" />
 
                 {/* Buttons */}
                 <div className="absolute top-4 right-4 flex gap-2 z-10">
 
-                  {/* ✅ FIXED GITHUB BUTTON */}
+                  {/* GitHub */}
                   <button
+                    type="button"
                     onClick={() => handleGithubAccess(project.githubLink)}
-                    className="bg-black/50 backdrop-blur-md p-3 rounded-full hover:bg-blue-500 transition-all duration-300 opacity-100 md:opacity-0 md:group-hover:opacity-100 border-none cursor-pointer"
+                    className="bg-black/50 backdrop-blur-md p-3 rounded-full hover:bg-blue-500 transition-all duration-300 opacity-100 md:opacity-0 md:group-hover:opacity-100 cursor-pointer"
                   >
                     <FaGithub size={16} />
                   </button>
 
+                  {/* Live Demo */}
                   <a
                     href={project.liveLink}
                     target="_blank"

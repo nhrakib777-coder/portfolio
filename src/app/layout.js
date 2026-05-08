@@ -23,6 +23,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
+       data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} scroll-smooth`}
     >
       <body className="bg-primary text-white antialiased overflow-x-hidden">
