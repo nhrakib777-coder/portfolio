@@ -1,4 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
+import { Toaster } from "react-hot-toast";
+
 import "./globals.css";
 
 const geistSans = Geist({
@@ -12,15 +14,51 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "My Portfolio",
-  description: "Professional Developer Portfolio",
+  title: "Nur Hasan Rakib | Portfolio",
+  description:
+    "Professional Full Stack Developer Portfolio built with Next.js and Tailwind CSS.",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body className="antialiased bg-primary text-white">
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} scroll-smooth`}
+    >
+      <body className="bg-primary text-white antialiased overflow-x-hidden">
         {children}
+
+        {/* Toast Notification */}
+        <Toaster
+          position="top-right"
+          reverseOrder={false}
+          toastOptions={{
+            duration: 3000,
+
+            style: {
+              background: "#111827",
+              color: "#ffffff",
+              border: "1px solid #1e293b",
+              padding: "16px",
+              borderRadius: "16px",
+              fontSize: "14px",
+            },
+
+            success: {
+              iconTheme: {
+                primary: "#3b82f6",
+                secondary: "#ffffff",
+              },
+            },
+
+            error: {
+              iconTheme: {
+                primary: "#ef4444",
+                secondary: "#ffffff",
+              },
+            },
+          }}
+        />
       </body>
     </html>
   );
