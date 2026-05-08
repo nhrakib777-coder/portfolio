@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "name": "SkillSphere",
+    "image": "/projects/skillsphere.png",
+    "description": "A modern full-stack learning and skill-sharing platform where users can explore, share, and manage educational resources with authentication and responsive UI.",
+    "techStack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "DaisyUI",
+      "Firebase",
+      "MongoDB",
+      "Express.js",
+      "Node.js"
+    ],
+    "liveLink": "https://skillsphere-puce.vercel.app/",
+    "githubLink": "https://github.com/nhrakib777-coder/skillsphere",
+    "challenges": "Implementing authentication, protected routes, dynamic data rendering, and maintaining responsive UI across devices.",
+    "improvements": "Add real-time chat, AI-powered recommendations, and advanced dashboard analytics."
+  },
+
+  {
+    "id": 2,
+    "name": "KeenKeeper",
+    "image": "/projects/keenkeeper.png",
+    "description": "A productivity and management application designed to help users organize tasks, track activities, and improve workflow efficiency with a clean modern interface.",
+    "techStack": [
+      "React",
+      "Tailwind CSS",
+      "Firebase",
+      "Node.js",
+      "Express.js",
+      "MongoDB"
+    ],
+    "liveLink": "https://keen-keeper-nu-blue.vercel.app/",
+    "githubLink": "https://github.com/nhrakib777-coder/keenkeeper",
+    "challenges": "Managing complex state, designing scalable backend APIs, and optimizing performance for dynamic task updates.",
+    "improvements": "Add team collaboration, calendar integration, notifications, and analytics dashboard."
+  },
+
+  {
+  "id": 3,
+  "name": "DigiTools",
+  "image": "/projects/digitools.png",
+  "description": "A modern utility and productivity web application that provides multiple digital tools to improve workflow, simplify daily tasks, and enhance user productivity with a clean responsive interface.",
+  "techStack": [
+    "React",
+    "React Router",
+    "Tailwind CSS",
+    "DaisyUI"
+  ],
+  "liveLink": "https://digitools-beta.vercel.app/",
+  "githubLink": "https://github.com/nhrakib777-coder/digitools",
+  "challenges": "Building multiple utility features in a scalable architecture while maintaining performance and responsive UI consistency.",
+  "improvements": "Add AI-powered tools, cloud synchronization, user dashboard, and advanced customization options."
+}
+]
