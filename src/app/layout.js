@@ -1,5 +1,8 @@
+'use client';
+
 import { Geist, Geist_Mono } from "next/font/google";
 import { Toaster } from "react-hot-toast";
+import { useEffect } from "react";
 
 import "./globals.css";
 
@@ -13,29 +16,52 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata = {
-  title: "Nur Hasan Rakib | Portfolio",
-  description:
-    "Professional Full Stack Developer Portfolio built with Next.js and Tailwind CSS.",
-};
-
 export default function RootLayout({ children }) {
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    // 🔥 FIX: Remove #projects from URL
+    if (window.location.hash === "#projects") {
+      window.history.replaceState({}, document.title, "/");
+    }
+
+    window.history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+
+    // ✨ SCROLL ANIMATION LOGIC
+    const animateElements = document.querySelectorAll(".animate-on-scroll");
+    
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    animateElements.forEach((el) => observer.observe(el));
+
+    return () => animateElements.forEach((el) => observer.unobserve(el));
+  }, []);
+
   return (
     <html
       lang="en"
-       data-scroll-behavior="smooth"
+      data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} scroll-smooth`}
     >
       <body className="bg-primary text-white antialiased overflow-x-hidden">
         {children}
 
-        {/* Toast Notification */}
         <Toaster
           position="top-right"
           reverseOrder={false}
           toastOptions={{
             duration: 3000,
-
             style: {
               background: "#111827",
               color: "#ffffff",
@@ -44,14 +70,12 @@ export default function RootLayout({ children }) {
               borderRadius: "16px",
               fontSize: "14px",
             },
-
             success: {
               iconTheme: {
                 primary: "#3b82f6",
                 secondary: "#ffffff",
               },
             },
-
             error: {
               iconTheme: {
                 primary: "#ef4444",

@@ -1,66 +1,117 @@
-import Link from 'next/link';
+"use client";
+
+import Link from "next/link";
+import { motion } from "framer-motion";
 import {
   FaGithub, FaLinkedin, FaFacebook, FaInstagram
 } from "react-icons/fa";
+
+const container = {
+  hidden: {},
+  show: {
+    transition: {
+      staggerChildren: 0.15,
+    },
+  },
+};
+
+const item = {
+  hidden: { opacity: 0, y: 30, filter: "blur(6px)" },
+  show: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: {
+      duration: 0.7,
+      ease: [0.25, 0.1, 0.25, 1],
+    },
+  },
+};
+
 export default function Footer() {
   return (
     <footer className="py-10 border-t border-gray-800">
       <div className="max-w-7xl mx-auto px-4">
-        <div className="grid md:grid-cols-3 gap-8 mb-8">
-          <div>
+
+        <motion.div
+          variants={container}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.2 }}
+          className="grid md:grid-cols-3 gap-8 mb-8"
+        >
+
+          {/* BRAND */}
+          <motion.div variants={item}>
             <Link href="/" className="text-blue-500 font-semibold tracking-widest">
-              COD<span className='text-purple-400 font-bold text-2xl'>i</span>FY
+              COD<span className="text-purple-400 font-bold text-2xl">i</span>FY
             </Link>
-            <p className="text-gray-400 text-xs">Full Stack Web Developer passionate about creating beautiful and functional web applications.</p>
-          </div>
-          <div>
+
+            <p className="text-gray-400 text-xs mt-2 leading-relaxed">
+              Full Stack Web Developer passionate about creating beautiful and functional web applications.
+            </p>
+          </motion.div>
+
+          {/* LINKS */}
+          <motion.div variants={item}>
             <h4 className="font-semibold mb-3 text-sm">Quick Links</h4>
+
             <ul className="text-gray-400 text-xs space-y-2">
-              <li><a href="#about" className="hover:text-white">About</a></li>
-              <li><a href="#skills" className="hover:text-white">Skills</a></li>
-              <li><a href="#certificates" className="hover:text-white">Certificates</a></li>
-              <li><a href="#projects" className="hover:text-white">Projects</a></li>
-              <li><a href="#contact" className="hover:text-white">Contact</a></li>
+              {["about", "skills", "certificates", "projects", "contact"].map((link, i) => (
+                <motion.li
+                  key={i}
+                  whileHover={{ x: 4 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <a href={`#${link}`} className="hover:text-white transition">
+                    {link.charAt(0).toUpperCase() + link.slice(1)}
+                  </a>
+                </motion.li>
+              ))}
             </ul>
-          </div>
-          <div>
+          </motion.div>
+
+          {/* SOCIAL */}
+          <motion.div variants={item}>
             <h4 className="font-semibold mb-3 text-sm">Connect With Me</h4>
-            <div className="flex gap-4 ">
-              <Link
-                href="https://github.com/nhrakib777-coder"
-                target="_blank"
-                className="text-gray-400 hover:text-blue-400 text-2xl transition"
-              >
-                <FaGithub />
-              </Link>
-              <Link
-                href="https://www.linkedin.com/in/nrakib/"
-                target="_blank"
-                className="text-gray-400 hover:text-blue-400 text-2xl transition"
-              >
-                <FaLinkedin />
-              </Link>
-              <Link
-                href="https://www.facebook.com/nhrakib0/"
-                target="_blank"
-                className="text-gray-400 hover:text-blue-400 text-2xl transition"
-              >
-                <FaFacebook />
-              </Link>
-              <Link
-                href="https://www.instagram.com/peradoxical.here?igsh=aDJudjl6ZHV3aTZ3"
-                target="_blank"
-                className="text-gray-400 hover:text-blue-400 text-2xl transition"
-              >
-                <FaInstagram />
-              </Link>
+
+            <div className="flex gap-4">
+              {[
+                { icon: <FaGithub />, link: "https://github.com/nhrakib777-coder" },
+                { icon: <FaLinkedin />, link: "https://linkedin.com/in/nrakib" },
+                { icon: <FaFacebook />, link: "https://facebook.com" },
+                { icon: <FaInstagram />, link: "https://instagram.com" },
+              ].map((item, i) => (
+                <motion.a
+                  key={i}
+                  href={item.link}
+                  target="_blank"
+                  whileHover={{ scale: 1.2, y: -3 }}
+                  whileTap={{ scale: 0.9 }}
+                  className="text-gray-400 hover:text-blue-400 text-2xl transition"
+                >
+                  {item.icon}
+                </motion.a>
+              ))}
             </div>
-            <p className="text-gray-400 text-xs mt-3">rakibnh93@gmail.com</p>
-          </div>
-        </div>
-        <div className="text-center text-gray-500 text-xs pt-6 border-t border-gray-800">
+
+            <p className="text-gray-400 text-xs mt-3">
+              rakibnh93@gmail.com
+            </p>
+          </motion.div>
+
+        </motion.div>
+
+        {/* BOTTOM */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 0.8 }}
+          className="text-center text-gray-500 text-xs pt-6 border-t border-gray-800"
+        >
           © 2026 Nur Hasan Rakib. All rights reserved.
-        </div>
+        </motion.div>
+
       </div>
     </footer>
   );
