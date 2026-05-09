@@ -50,6 +50,7 @@ export default function Footer() {
             <p className="text-gray-400 text-xs mt-2 leading-relaxed">
               Full Stack Web Developer passionate about creating beautiful and functional web applications.
             </p>
+            <p className="text-gray-400 text-xs mt-2 leading-relaxed">Huai&apos;an, Jiangsu, China</p>
           </motion.div>
 
           {/* LINKS */}
