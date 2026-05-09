@@ -5,7 +5,7 @@ import { Toaster } from "react-hot-toast";
 import { useEffect } from "react";
 
 import "./globals.css";
-
+import CustomCursor from "@/components/CustomCursor";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -54,9 +54,10 @@ export default function RootLayout({ children }) {
       data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} scroll-smooth`}
     >
-      <body className="bg-primary text-white antialiased overflow-x-hidden">
+      <body className="bg-primary text-white antialiased overflow-x-hidden cursor-none">
+        <CustomCursor />
         {children}
-
+        
         <Toaster
           position="top-right"
           reverseOrder={false}

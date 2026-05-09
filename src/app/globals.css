@@ -22,6 +22,7 @@
     background-color: var(--color-bg-primary);
     color: var(--color-text-primary);
     font-family: system-ui, sans-serif;
+    cursor: default;
   }
 }
 
@@ -80,4 +81,8 @@ html {
 body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+a,
+button {
+  cursor: none;
 }
